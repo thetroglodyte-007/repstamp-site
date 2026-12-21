@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepStamp: simple, private workout log for Android</title>
+<meta name="description" content="A fast, private gym log with routines, PRs and a rest timer. Build a routine and share it by link or QR code. Free, no account needed.">
+<link rel="canonical" href="https://repstamp.com/">
+<meta name="theme-color" content="#111216">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://repstamp.com/">
+<meta property="og:title" content="RepStamp: simple, private workout log">
+<meta property="og:description" content="Open it, tap your exercise, log your set, done. Free, no account needed.">
+<meta property="og:image" content="https://repstamp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #111216; --card: #1b1d23; --line: #3a3c43; --ink: #f4f5f7; --mut: #a6aab4; --acc: #ff4a1c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 500 18px/1.55 Inter, system-ui, sans-serif; border-top: 6px solid var(--acc); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 7.2vw, 84px); }
+  h2 { font-size: clamp(34px, 4.8vw, 56px); }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible, .shots:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+  img { display: block; width: 100%; height: auto; }
+  .phone { border: 3px solid var(--line); border-radius: 32px; overflow: hidden; background: #0d0e11; }
+
+  header.wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .logo svg { width: 46px; height: auto; }
+
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-top: 32px; padding-bottom: 104px; }
+  .hero p { color: var(--mut); font-size: 20px; max-width: 34em; margin-top: 24px; }
+  .hero .phone { max-width: 330px; width: 100%; justify-self: center; }
+  .cta { display: inline-block; margin-top: 32px; padding: 16px 24px; border-radius: 16px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+  a.cta { background: var(--acc); color: #111216; }
+
+  .screens { padding-bottom: 104px; }
+  .shots { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
+  .shots li { display: flex; flex-direction: column; justify-content: space-between; }
+  .shots .phone { max-width: 290px; }
+  .shots h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .shots p { color: var(--mut); font-size: 16px; margin: 4px 0 20px; max-width: 18em; }
+
+  .share { background: var(--acc); color: #111216; padding: 96px 0; }
+  .share .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .share .lead { font-size: 20px; margin-top: 24px; }
+  .share ul { padding: 0; list-style: none; margin-top: 28px; }
+  .share li { padding: 14px 0; border-top: 2px solid rgba(17, 18, 22, .28); }
+  .share b { font-weight: 800; }
+  .share .when { margin-top: 20px; font-weight: 700; }
+  .share a:focus-visible { outline-color: #111216; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pair figure:last-child { margin-top: 56px; }
+  .pair .phone { border-color: #111216; }
+  .pair figcaption { font-weight: 800; margin-bottom: 12px; }
+
+  .private { padding-top: 104px; padding-bottom: 104px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
+  .private p { color: var(--mut); }
+  .private p + p { margin-top: 18px; }
+  .private strong { color: var(--ink); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--mut); font-size: 16px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  footer span { margin-right: auto; }
+
+  @media (max-width: 820px) {
+    .hero, .share .wrap, .private { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 16px; padding-bottom: 72px; }
+    .hero .phone { max-width: 280px; }
+    .screens { padding-bottom: 72px; }
+    .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 32px -24px 0; padding: 0 24px 12px; scroll-padding: 24px; }
+    .shots li { flex: 0 0 min(72vw, 280px); scroll-snap-align: start; }
+    .share { padding: 72px 0; }
+    .private { padding-top: 72px; padding-bottom: 72px; gap: 24px; }
+    .phone { border-radius: 26px; }
+  }
+  @media (max-width: 480px) {
+    .pair { gap: 14px; }
+    .pair .phone { border-radius: 18px; }
+    .pair figure:last-child { margin-top: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo">
+    <svg viewBox="0 0 252 168" aria-hidden="true"><rect y="75" width="252" height="18" rx="9" fill="#9c9fae"/><rect x="51" width="33" height="168" rx="9" fill="#fff"/><rect x="168" width="33" height="168" rx="9" fill="#fff"/><rect x="21" y="33" width="24" height="102" rx="7" fill="#ff4a1c"/><rect x="207" y="33" width="24" height="102" rx="7" fill="#ff4a1c"/></svg>
+    RepStamp
+  </div>
+  <a href="#share">For trainers</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>Log your set. Get back to lifting.</h1>
+      <p>I built RepStamp because I got tired of workout apps that are bloated and slow. Open it, tap your exercise, log your set, done. It's free, and there's no account to make.</p>
+      <!-- When Google approves the app, replace this line with:
+           <a class="cta" href="https://play.google.com/store/apps/details?id=app.repstamp">Get it on Google Play</a> -->
+      <span class="cta">Coming soon to Google Play</span>
+    </div>
+    <div class="phone"><img src="img/today.webp" width="640" height="1140" alt="RepStamp's Today screen with bench press and overhead press sets logged, two of them marked as personal records"></div>
+  </section>
+
+  <section class="screens wrap">
+    <h2>Made for the gym floor</h2>
+    <ul class="shots" tabindex="0" aria-label="App screenshots">
+      <li><div><h3>Save routines, start in one tap</h3><p>Or repeat your last workout.</p></div><div class="phone"><img loading="lazy" src="img/routines.webp" width="640" height="1140" alt="Saved routines: Leg Day, Pull Day and Push Day"></div></li>
+      <li><div><h3>Rest timer starts on its own</h3><p>It remembers your rest time for each exercise.</p></div><div class="phone"><img loading="lazy" src="img/rest.webp" width="640" height="1140" alt="Logging an overhead press set with the rest timer counting down from two minutes"></div></li>
+      <li><div><h3>Send a routine to anyone</h3><p>By link, QR code or file. Coming in version 1.1.</p></div><div class="phone"><img loading="lazy" src="img/share.webp" width="640" height="1140" alt="Sharing a routine called Client Push Day with a QR code, a link or a file"></div></li>
+      <li><div><h3>Plate calculator loads the bar</h3><p>See what goes on each side.</p></div><div class="phone"><img loading="lazy" src="img/plates.webp" width="640" height="1140" alt="Plate calculator showing the plates for 190 pounds"></div></li>
+      <li><div><h3>See every workout at a glance</h3><p>Streaks, monthly recaps and milestones too.</p></div><div class="phone"><img loading="lazy" src="img/history.webp" width="640" height="1140" alt="History calendar with workout days marked in orange"></div></li>
+      <li><div><h3>330+ exercises, or add your own</h3><p>Searchable and grouped by type.</p></div><div class="phone"><img loading="lazy" src="img/exercises.webp" width="640" height="1140" alt="Searchable exercise list"></div></li>
+    </ul>
+  </section>
+
+  <section class="share" id="share">
+    <div class="wrap">
+      <div>
+        <h2>Trainers: build it once, send it to your client</h2>
+        <p class="lead">Put together a custom routine in RepStamp and share it. Your client opens it in their own RepStamp app, sees every exercise in order, and adds it with one tap.</p>
+        <ul>
+          <li><b>Training in person?</b> They point their phone's camera at your QR code.</li>
+          <li><b>Coaching remotely?</b> Text or email them the link, or send a file.</li>
+          <li><b>What gets sent:</b> the exercises, their order, supersets and rest times. Your own workouts, weights and notes stay with you.</li>
+        </ul>
+        <p class="when">Free for everyone, coming in version 1.1. Works just as well for a gym buddy.</p>
+      </div>
+      <div class="pair">
+        <figure><figcaption>You share it</figcaption><div class="phone"><img loading="lazy" src="img/share.webp" width="640" height="1140" alt="The trainer's phone showing a QR code for Client Push Day"></div></figure>
+        <figure><figcaption>They add it</figcaption><div class="phone"><img loading="lazy" src="img/add.webp" width="640" height="1140" alt="The client's phone listing the five exercises in Client Push Day with an Add to my routines button"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="private wrap">
+    <h2>Your workouts stay on your phone</h2>
+    <div>
+      <p><strong>No sign-up and no cloud.</strong> RepStamp doesn't collect your data, so there's nothing for us to sell or share.</p>
+      <p><strong>Your history is yours to move.</strong> Export a backup file for a new phone or a CSV for a spreadsheet, and import your history from other workout apps.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RepStamp</span>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="mailto:support@drinktakeashift.com">support@drinktakeashift.com</a>
+  </div>
+</footer>
+</body>
+</html>
