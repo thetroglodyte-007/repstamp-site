@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A RepStamp routine for you">
+<meta property="og:description" content="Open it to add this workout routine to RepStamp.">
+<title>RepStamp routine</title>
+<style>
+  :root { --bg: #fff; --ink: #111216; --mut: #646873; --card: #f2f3f5; --acc: #ff4a1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0e11; --ink: #f1f2f4; --mut: #9a9fa9; --card: #17191e; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); max-width: 520px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kick { color: var(--mut); font-weight: 600; margin: 0; }
+  h1 { font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.5px; margin: 2px 0 20px; overflow-wrap: anywhere; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 17px; padding: 16px; border-radius: 16px; margin-bottom: 10px; background: var(--card); color: var(--ink); }
+  .pri { background: var(--acc); color: #fff; }
+  ol { list-style: none; padding: 0; margin: 24px 0; }
+  li { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 6px; font-weight: 700; overflow-wrap: anywhere; }
+  li.ss { border-left: 3px solid var(--acc); }
+  li small { display: block; color: var(--mut); font-weight: 500; }
+  .mut { color: var(--mut); font-size: 14px; }
+  a { color: inherit; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main id="ok" hidden>
+  <p class="kick">Shared RepStamp routine</p>
+  <h1 id="name"></h1>
+  <a class="btn pri" id="open" href="#">Open in RepStamp</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=app.repstamp">Get RepStamp for Android</a>
+  <p class="mut">New to RepStamp? Install it, then come back to this link and tap Open in RepStamp. It's free, with no account.</p>
+  <ol id="list"></ol>
+  <p class="mut">The routine is stored inside the link itself. It isn't uploaded or saved on any server. <a href="privacy.html">Privacy Policy</a></p>
+</main>
+<main id="bad">
+  <p class="kick">RepStamp</p>
+  <h1>This routine link is incomplete</h1>
+  <p>Part of the link may have been cut off when it was sent. Ask for it again, or ask for the routine as a file.</p>
+</main>
+<script>
+  // Everything after # stays in the browser. It is only decoded here to show a preview.
+  function show() {
+    var ok = document.getElementById('ok'), bad = document.getElementById('bad');
+    var list = document.getElementById('list');
+    ok.hidden = true; bad.hidden = false; list.textContent = '';
+    try {
+      var code = location.hash.slice(1);
+      if (!/^[A-Za-z0-9_-]+$/.test(code)) return;
+      var bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+      var w = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); })));
+      if (w.v !== 1 || !Array.isArray(w.e) || !w.e.length) return;
+      document.getElementById('name').textContent = String(w.n || 'Shared routine').slice(0, 40);
+      w.e.slice(0, 60).forEach(function (e, i) {
+        var li = document.createElement('li');
+        li.textContent = Array.isArray(e) ? String(e[0]).slice(0, 60)
+          : String(e).split('-').map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); }).join(' ');
+        if (w.g && w.g[i]) {
+          li.className = 'ss';
+          var s = document.createElement('small');
+          s.textContent = 'Superset';
+          li.appendChild(s);
+        }
+        list.appendChild(li);
+      });
+      // Android opens the app directly, or the Play Store if it isn't installed (or is too old for links).
+      document.getElementById('open').href = /Android/i.test(navigator.userAgent)
+        ? 'intent://r/' + code + '#Intent;scheme=repstamp;package=app.repstamp;S.browser_fallback_url='
+          + encodeURIComponent('https://play.google.com/store/apps/details?id=app.repstamp') + ';end'
+        : 'repstamp://r/' + code;
+      bad.hidden = true; ok.hidden = false;
+    } catch (err) { /* leave the "incomplete" message up */ }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
