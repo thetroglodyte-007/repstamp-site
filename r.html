@@ -41,8 +41,30 @@
   <h1>This routine link is incomplete</h1>
   <p>Part of the link may have been cut off when it was sent. Ask for it again, or ask for the routine as a file.</p>
 </main>
+<script src="exercises.js"></script>
 <script>
   // Everything after # stays in the browser. It is only decoded here to show a preview.
+  // The byte layout is described in the app: src/lib/shareRoutine.ts, pack().
+  function read(code) {
+    var bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    var b = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+    var end = b.length - 1, i = 1, h = 7;
+    for (var k = 0; k < end; k++) h = (h * 31 + b[k]) & 255;
+    if ((b[0] & 15) !== 2 || h !== b[end]) return null;
+    function next() { if (i >= end) throw new Error('short'); return b[i++]; }
+    function text() { var n = next(), t = new TextDecoder().decode(b.subarray(i, i + n)); i += n; return t; }
+    var out = { name: text(), ex: [] };
+    for (var left = next(); left > 0; left--) {
+      var head = (next() << 8) | next(), pos = head & 0xfff, name;
+      if (pos === 0xfff) { name = text(); next(); text(); }
+      else name = EXERCISES[pos] || 'New exercise (update RepStamp to see it)';
+      var ss = !!(head & 0x1000);
+      if (ss) next();
+      if (head & 0x2000 && next() === 255) { next(); next(); }
+      out.ex.push({ name: name, ss: ss });
+    }
+    return out;
+  }
   function show() {
     var ok = document.getElementById('ok'), bad = document.getElementById('bad');
     var list = document.getElementById('list');
@@ -50,15 +72,13 @@
     try {
       var code = location.hash.slice(1);
       if (!/^[A-Za-z0-9_-]+$/.test(code)) return;
-      var bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-      var w = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); })));
-      if (w.v !== 1 || !Array.isArray(w.e) || !w.e.length) return;
-      document.getElementById('name').textContent = String(w.n || 'Shared routine').slice(0, 40);
-      w.e.slice(0, 60).forEach(function (e, i) {
+      var w = read(code);
+      if (!w || !w.ex.length) return;
+      document.getElementById('name').textContent = w.name.slice(0, 40) || 'Shared routine';
+      w.ex.slice(0, 60).forEach(function (e) {
         var li = document.createElement('li');
-        li.textContent = Array.isArray(e) ? String(e[0]).slice(0, 60)
-          : String(e).split('-').map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); }).join(' ');
-        if (w.g && w.g[i]) {
+        li.textContent = e.name.slice(0, 60);
+        if (e.ss) {
           li.className = 'ss';
           var s = document.createElement('small');
           s.textContent = 'Superset';
