@@ -40,8 +40,9 @@
   .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-top: 32px; padding-bottom: 104px; }
   .hero p { color: var(--mut); font-size: 20px; max-width: 34em; margin-top: 24px; }
   .hero .phone { max-width: 330px; width: 100%; justify-self: center; }
-  .cta { display: inline-block; margin-top: 32px; padding: 16px 24px; border-radius: 16px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
-  a.cta { background: var(--acc); color: #111216; }
+  /* Google's badge file has clear space built in (41px of 646), so pull it back to line up with the text. */
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 18px 0 0 -14px; }
+  .stores img { width: 230px; }
 
   .screens { padding-bottom: 104px; }
   .shots { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
@@ -69,6 +70,7 @@
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--mut); font-size: 16px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; }
   footer span { margin-right: auto; }
+  footer small { flex-basis: 100%; font-size: 14px; }
 
   @media (max-width: 820px) {
     .hero, .share .wrap, .private { grid-template-columns: 1fr; gap: 40px; }
@@ -102,7 +104,10 @@
     <div>
       <h1>Log your set. Get back to lifting.</h1>
       <p>I built RepStamp because I got tired of workout apps that are bloated and slow. Open it, tap your exercise, log your set, done. It's free, and there's no account to make.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=app.repstamp">Get it on Google Play</a>
+      <div class="stores">
+        <a href="https://play.google.com/store/apps/details?id=app.repstamp"><img src="img/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
+        <!-- The App Store badge goes here once there's an iPhone version, shown 60px tall to match. -->
+      </div>
     </div>
     <div class="phone"><img src="img/today.webp" width="640" height="1140" alt="RepStamp's Today screen with bench press and overhead press sets logged, two of them marked as personal records"></div>
   </section>
@@ -152,6 +157,7 @@
     <span>© 2026 RepStamp</span>
     <a href="../privacy.html">Privacy Policy</a>
     <a href="mailto:support@repstamp.com">support@repstamp.com</a>
+    <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
   </div>
 </footer>
 </body>
