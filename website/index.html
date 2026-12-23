@@ -39,9 +39,13 @@
   .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-top: 32px; padding-bottom: 104px; }
   .hero p { color: var(--mut); font-size: 20px; max-width: 34em; margin-top: 24px; }
   .hero .phone { max-width: 330px; width: 100%; justify-self: center; }
-  /* Google's badge file has clear space built in (41px of 646), so pull it back to line up with the text. */
-  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 18px 0 0 -14px; }
-  .stores img { width: 230px; }
+  /* --h is the badge height. Google's file has clear space built in (41px around a 168px tall badge), Apple's has none. */
+  .stores { --h: 60px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 4px; margin-top: 18px; }
+  .stores img { width: auto; }
+  .stores .play { height: calc(var(--h) * 250 / 168); }
+  .stores .apple { padding-top: calc(var(--h) * 41 / 168); }
+  .stores .apple img { height: var(--h); }
+  .stores .soon { display: block; margin-top: calc(var(--h) / 4); color: var(--mut); font-size: 15px; line-height: 1.2; text-align: center; }
 
   .screens { padding-bottom: 104px; }
   .shots { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
@@ -83,6 +87,7 @@
     .phone { border-radius: 26px; }
   }
   @media (max-width: 480px) {
+    .stores { --h: 44px; }
     .pair { gap: 14px; }
     .pair .phone { border-radius: 18px; }
     .pair figure:last-child { margin-top: 32px; }
@@ -103,8 +108,10 @@
       <h1>Log your set. Get back to lifting.</h1>
       <p>I built RepStamp because I got tired of workout apps that are bloated and slow. Open it, tap your exercise, log your set, done. It's free, and there's no account to make.</p>
       <div class="stores">
-        <a href="https://play.google.com/store/apps/details?id=app.repstamp"><img src="img/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
-        <!-- The App Store badge goes here once there's an iPhone version, shown 60px tall to match. -->
+        <!-- When the iPhone app is out, replace the next line with:
+             <a class="apple" href="https://apps.apple.com/app/id6850851754"><img src="img/app-store.svg" width="120" height="40" alt="Download on the App Store"></a> -->
+        <div class="apple"><img src="img/app-store.svg" width="120" height="40" alt="App Store"><span class="soon">Coming soon</span></div>
+        <a href="https://play.google.com/store/apps/details?id=app.repstamp"><img class="play" src="img/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
       </div>
     </div>
     <div class="phone"><img src="img/today.webp" width="640" height="1140" alt="RepStamp's Today screen with bench press and overhead press sets logged, two of them marked as personal records"></div>
@@ -155,7 +162,7 @@
     <span>© 2026 RepStamp</span>
     <a href="../privacy.html">Privacy Policy</a>
     <div>Support (at) RepStamp.com</div>
-    <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
+    <small>Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</small>
   </div>
 </footer>
 </body>
