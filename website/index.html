@@ -47,11 +47,9 @@
   .stores .apple img { height: var(--h); }
 
   .screens { padding-bottom: 104px; }
-  .shots { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
-  .shots li { display: flex; flex-direction: column; justify-content: space-between; }
-  .shots .phone { max-width: 290px; }
-  .shots h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-  .shots p { color: var(--mut); font-size: 16px; margin: 4px 0 20px; max-width: 18em; }
+  .intro { color: var(--mut); font-size: 20px; max-width: 34em; margin-top: 20px; }
+  .shots { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .shots img { border-radius: 24px; box-shadow: 0 0 0 1px var(--line); }
 
   .share { background: var(--card); padding: 96px 0; }
   .share .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
@@ -111,18 +109,22 @@
         <a href="https://play.google.com/store/apps/details?id=app.repstamp"><img class="play" src="img/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
       </div>
     </div>
-    <div class="phone"><img src="img/today.webp" width="640" height="1140" alt="RepStamp's Today screen with bench press and overhead press sets logged, two of them marked as personal records"></div>
+    <div class="phone"><img src="img/screen-log.webp" width="640" height="1140" alt="Logging bench press sets in RepStamp, with last time's numbers on top, a new personal record and the rest timer running"></div>
   </section>
 
   <section class="screens wrap">
     <h2>Made for the gym floor</h2>
-    <ul class="shots" tabindex="0" aria-label="App screenshots">
-      <li><div><h3>Save routines, start in one tap</h3><p>Or repeat your last workout.</p></div><div class="phone"><img loading="lazy" src="img/routines.webp" width="640" height="1140" alt="Saved routines: Leg Day, Pull Day and Push Day"></div></li>
-      <li><div><h3>Rest timer starts on its own</h3><p>It remembers your rest time for each exercise.</p></div><div class="phone"><img loading="lazy" src="img/rest.webp" width="640" height="1140" alt="Logging an overhead press set with the rest timer counting down from two minutes"></div></li>
-      <li><div><h3>Send a routine to anyone</h3><p>By link, QR code or file.</p></div><div class="phone"><img loading="lazy" src="img/share.webp" width="640" height="1140" alt="Sharing a routine called Client Push Day with a QR code, a link or a file"></div></li>
-      <li><div><h3>Plate calculator loads the bar</h3><p>See what goes on each side.</p></div><div class="phone"><img loading="lazy" src="img/plates.webp" width="640" height="1140" alt="Plate calculator showing the plates for 190 pounds"></div></li>
-      <li><div><h3>See every workout at a glance</h3><p>Streaks, monthly recaps and milestones too.</p></div><div class="phone"><img loading="lazy" src="img/history.webp" width="640" height="1140" alt="History calendar with workout days marked in orange"></div></li>
-      <li><div><h3>330+ exercises, or add your own</h3><p>Searchable and grouped by type.</p></div><div class="phone"><img loading="lazy" src="img/exercises.webp" width="640" height="1140" alt="Searchable exercise list"></div></li>
+    <p class="intro">330+ exercises, or add your own. Ready-made plans, supersets, streaks and personal records are all in there.</p>
+    <ul class="shots" tabindex="0" aria-label="App pictures">
+      <li><img loading="lazy" src="img/pic-plans.webp" width="720" height="1564" alt="Pick a plan. Start today. A list of ready-made plans, from First 8 Weeks for new lifters to Push Pull Legs"></li>
+      <li><img loading="lazy" src="img/pic-progress.webp" width="720" height="1564" alt="Watch your lifts climb. A chart of bench press going from 160 to 190 pounds over two months"></li>
+      <li><img loading="lazy" src="img/pic-swap.webp" width="720" height="1564" alt="Machine taken? Swap it. Barbell back squat, goblet squat and Smith machine squat offered in place of leg press"></li>
+      <li><img loading="lazy" src="img/pic-rest.webp" width="720" height="1564" alt="Rest timer starts on its own. The timer counting down after a logged set"></li>
+      <li><img loading="lazy" src="img/pic-choices.webp" width="720" height="1564" alt="New to the gym? Start here. A beginner full body plan with dumbbell, barbell and machine choices"></li>
+      <li><img loading="lazy" src="img/pic-calendar.webp" width="720" height="1564" alt="Show up. Stamp it. A calendar with workout days marked in red-orange"></li>
+      <li><img loading="lazy" src="img/pic-routines.webp" width="720" height="1564" alt="Tap a routine. Start lifting. Saved Leg Day, Pull Day and Push Day routines"></li>
+      <li><img loading="lazy" src="img/pic-plates.webp" width="720" height="1564" alt="Skip the plate math. The plate calculator showing what goes on each side for 190 pounds"></li>
+      <li><img loading="lazy" src="img/pic-ask-ai.webp" width="720" height="1564" alt="Ask your AI about your lifts. Choosing how many weeks of workouts to send, with your own question"></li>
     </ul>
   </section>
 
@@ -134,13 +136,13 @@
         <ul>
           <li><b>Training in person?</b> They point their phone's camera at your QR code.</li>
           <li><b>Coaching remotely?</b> Text or email them the link, or send a file.</li>
-          <li><b>What gets sent:</b> the exercises, their order, supersets and rest times. Your own workouts, weights and notes stay with you.</li>
+          <li><b>What gets sent:</b> the exercises, their order, sets and reps, supersets and rest times. Your own workouts, weights and notes stay with you.</li>
         </ul>
         <p class="when">Free for everyone. Works just as well for a gym buddy.</p>
       </div>
       <div class="pair">
-        <figure><figcaption>You share it</figcaption><div class="phone"><img loading="lazy" src="img/share.webp" width="640" height="1140" alt="The trainer's phone showing a QR code for Client Push Day"></div></figure>
-        <figure><figcaption>They add it</figcaption><div class="phone"><img loading="lazy" src="img/add.webp" width="640" height="1140" alt="The client's phone listing the five exercises in Client Push Day with an Add to my routines button"></div></figure>
+        <figure><figcaption>You share it</figcaption><div class="phone"><img loading="lazy" src="img/screen-share.webp" width="640" height="1140" alt="The trainer's phone showing a QR code for Client Push Day"></div></figure>
+        <figure><figcaption>They add it</figcaption><div class="phone"><img loading="lazy" src="img/screen-add.webp" width="640" height="1140" alt="The client's phone listing the five exercises in Client Push Day with an Add to my routines button"></div></figure>
       </div>
     </div>
   </section>
@@ -148,7 +150,7 @@
   <section class="private wrap">
     <h2>Your workouts stay on your phone</h2>
     <div>
-      <p><strong>No sign-up and no cloud.</strong> RepStamp doesn't collect your data, so there's nothing for us to sell or share.</p>
+      <p><strong>No sign-up and no cloud.</strong> RepStamp doesn't collect your data, so there's nothing for us to sell or share. Your workouts only go somewhere else if you choose to send them.</p>
       <p><strong>Your history is yours to move.</strong> Export a backup file for a new phone or a CSV for a spreadsheet, and import your history from other workout apps.</p>
     </div>
   </section>
