@@ -31,7 +31,8 @@
   <p class="kick">Shared RepStamp routine</p>
   <h1 id="name"></h1>
   <a class="btn pri" id="open" href="#">Open in RepStamp</a>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=app.repstamp">Get RepStamp for Android</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6850851754">Get RepStamp for iPhone</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=app.repstamp">Get RepStamp for Android</a>
   <p class="mut">New to RepStamp? Install it, then come back to this link and tap Open in RepStamp. It's free, with no account.</p>
   <ol id="list"></ol>
   <p class="mut">The routine is stored inside the link itself. It isn't uploaded or saved on any server. <a href="privacy.html">Privacy Policy</a></p>
@@ -43,6 +44,9 @@
 </main>
 <script src="exercises.js"></script>
 <script>
+  // Phones only see their own store. Computers see both.
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) document.getElementById('android').hidden = true;
+  if (/Android/i.test(navigator.userAgent)) document.getElementById('ios').hidden = true;
   // Everything after # stays in the browser. It is only decoded here to show a preview.
   // The byte layout is described in the app: src/lib/shareRoutine.ts, pack().
   function read(code) {
